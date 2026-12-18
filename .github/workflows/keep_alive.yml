@@ -1,0 +1,15 @@
+name: Keep Student Support App Awake
+
+on:
+  schedule:
+    # Har 6 ghante baad automatically run hoga
+    - cron: '0 */6 * * *'
+  workflow_dispatch: # Manual test ke liye
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Streamlit App
+        run: |
+          curl -I https://student-support-assistant.streamlit.app
